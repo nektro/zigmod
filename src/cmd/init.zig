@@ -202,9 +202,11 @@ pub fn execute(self_name: []const u8, args: []const [:0]const u8) !void {
                     );
                     try w.print("        .name = \"{s}\",\n", .{name});
                     try w.writeAll(
-                        \\        .root_source_file = b.path("main.zig"),
-                        \\        .target = target,
-                        \\        .optimize = optimize,
+                        \\        .root_module = b.createModule(.{
+                        \\            .root_source_file = b.path("main.zig"),
+                        \\            .target = target,
+                        \\            .optimize = optimize,
+                        \\        }),
                         \\    });
                         \\    deps.addAllTo(exe);
                         \\    b.installArtifact(exe);
@@ -212,7 +214,7 @@ pub fn execute(self_name: []const u8, args: []const [:0]const u8) !void {
                         \\    const run_step = b.step("run", "Run the app");
                         \\    const run_cmd = b.addRunArtifact(exe);
                         \\    run_cmd.step.dependOn(b.getInstallStep());
-                        \\    if (b.args) |args| run_cmd.addArgs(args);
+                        \\    run_cmd.addPassthruArgs();
                         \\    run_step.dependOn(&run_cmd.step);
                         \\}
                         \\
@@ -228,9 +230,11 @@ pub fn execute(self_name: []const u8, args: []const [:0]const u8) !void {
                         \\    const optimize = b.standardOptimizeOption(.{});
                         \\
                         \\    const tests = b.addTest(.{
-                        \\        .root_source_file = b.path("test.zig"),
-                        \\        .target = target,
-                        \\        .optimize = optimize,
+                        \\        .root_module = b.createModule(.{
+                        \\            .root_source_file = b.path("test.zig"),
+                        \\            .target = target,
+                        \\            .optimize = optimize,
+                        \\        }),
                         \\    });
                         \\    deps.addAllTo(tests);
                         \\
