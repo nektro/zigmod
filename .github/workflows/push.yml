@@ -15,6 +15,7 @@ jobs:
           submodules: "recursive"
       - run: git fetch --all --tags
       - run: top -b -n 1 | head -n5
+      - run: sudo apt update && sudo apt install -y mercurial # removed in ubuntu-26.04 GHA image
 
       - name: Setup Zig
         uses: mlugg/setup-zig@v2
