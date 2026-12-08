@@ -289,7 +289,7 @@ pub fn get_module_from_dep(d: *zigmod.Dep, localdir: nfs.Dir, cachepath: [:0]con
                 dd.clean_path = new_clean_path.ptr[0..new_clean_path.len :0];
             } else {
                 dd.clean_path = try moddir.realpathAlloc(gpa, ".");
-                dd.clean_path = dd.clean_path[std.fs.path.dirname(std.fs.path.dirname(cachepath).?).?.len + 1 ..];
+                if (std.mem.endsWith(u8, dd.clean_path, "/.zigmod/deps")) dd.clean_path = dd.clean_path[std.fs.path.dirname(std.fs.path.dirname(cachepath).?).?.len + 1 ..];
             }
             if (std.mem.eql(u8, &dd.id, &zigmod.Dep.EMPTY)) dd.id = u.random_string(48);
             if (d.name.len > 0) dd.name = d.name;
